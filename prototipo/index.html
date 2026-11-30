@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipo académico: practica inglés con situaciones reales según tu objetivo y el tiempo que tienes.">
+  <title>Duolingo · Inglés para tu vida real</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="lesson.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="views.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-owl" viewBox="0 0 40 40">
+      <path fill="#58cc02" d="M6 7 14 11Q20 8 26 11L34 7V25Q34 35 20 35T6 25Z"/>
+      <path fill="#8ee935" d="M7 15Q8 11 14 11T20 14Q23 11 27 11T33 15V24Q33 30 26 30Q22 30 20 28Q17 30 13 30Q7 30 7 24Z"/>
+      <ellipse cx="14" cy="20" rx="5" ry="6" fill="white"/><ellipse cx="26" cy="20" rx="5" ry="6" fill="white"/>
+      <ellipse cx="15" cy="20" rx="2.2" ry="3" fill="#243420"/><ellipse cx="25" cy="20" rx="2.2" ry="3" fill="#243420"/>
+      <path fill="#ffb32f" d="M16 24Q20 19 24 24L20 27Z"/><path fill="#e99719" d="M12 34h7v3h-7zm9 0h7v3h-7z"/>
+    </symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-9-1v3"/></symbol>
+    <symbol id="icon-plane" viewBox="0 0 24 24"><path d="M17 3 7 13l-4-1-2 2 5 3 3 5 2-2-1-4 10-10a2 2 0 0 0-3-3Z"/><path d="m7 13-4-7 2-2 8 3m-3 9 8 4 2-2-3-7"/></symbol>
+    <symbol id="icon-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 1h2a2 2 0 1 1 0 4h-2M3 22h17M8 3v3m5-3v3"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-3.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8m-8 4h4"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="M19 10c0 4-7 10-7 10S5 14 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="icon-route" viewBox="0 0 24 24"><path d="M6 6h10a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h10"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="18" r="2"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M4 8h16l1 12H3zm4 0V6a4 4 0 0 1 8 0v2"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M12 22c-4.2 0-7-2.9-7-6.3C5 12 7.3 10 9 8c0 3 2 3 2 3 2-2 2-5 1-9 4 3 7 7.5 7 12.8 0 4.2-2.7 7.2-7 7.2Z"/><path d="M9 18c0-1.5 2-2.5 3-4 1 1 2.5 2 2.5 4a2.8 2.8 0 0 1-5.5 0Z"/></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3Z"/></symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 .5 7M20 3v5h-5"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C9 3 5 3 3 4v14c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1v14"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="top-inner">
+      <button class="brand" data-action="home" aria-label="Duolingo, inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-owl"/></svg><span>duolingo</span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <button class="nav-item active" data-action="home" aria-current="page">Inicio</button>
+        <button class="nav-item" data-action="route">Ruta tradicional</button>
+        <button class="nav-item" data-action="profile">Perfil</button>
+      </nav>
+      <span class="edition">PROTOTIPO UX</span>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="lesson-status" class="toast" role="status"></p>
+    <div id="screen"></div>
+  </main>
+  <dialog id="retry-dialog" class="retry-dialog" aria-labelledby="retry-title" aria-describedby="retry-hint retry-note">
+    <h2 id="retry-title"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> Todavía no. Prueba con esta pista.</h2>
+    <p id="retry-hint"></p>
+    <p class="metric-note" id="retry-note">Vuelve al mismo paso sin perder progreso.</p>
+    <form method="dialog">
+      <button class="button primary" type="submit" autofocus>Volver a intentar
+        <svg class="icon" aria-hidden="true"><use href="#icon-repeat"/></svg>
+      </button>
+    </form>
+  </dialog>
+  <footer class="site-footer">
+    <span>DUOLINGO <span class="footer-dot">·</span> REDISEÑO UX</span><span>Prototipo académico no oficial</span>
+  </footer>
+
+  <template id="hero-art">
+    <svg class="hero-art" viewBox="0 0 430 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9db5c4" opacity=".16"/></pattern>
+        <linearGradient id="owl-green" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8bea39"/><stop offset="1" stop-color="#58cc02"/></linearGradient>
+      </defs>
+      <path d="M21 6H420v230H21z" fill="url(#grid)" opacity=".9"/>
+      <circle cx="238" cy="118" r="95" fill="#293c48" stroke="#4a6572" stroke-dasharray="5 6"/>
+      <circle cx="238" cy="118" r="108" fill="none" stroke="#455a6d" opacity=".7"/>
+      <path d="M50 154c52 48 202 59 310 21 43-15 59-35 49-55" fill="none" stroke="#91dc5c" stroke-width="2" stroke-dasharray="5 8" opacity=".62"/>
+      <path d="m64 50 4 10 10 4-10 4-4 10-4-10-10-4 10-4zM341 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#a8ef68"/>
+      <circle cx="93" cy="97" r="3" fill="#ffbe55"/><circle cx="370" cy="100" r="4" fill="#b1ee78"/>
+      <g transform="translate(105 94) rotate(-14)">
+        <rect width="67" height="52" rx="13" fill="#bc9cff"/>
+        <rect x="14" y="13" width="39" height="25" rx="5" fill="none" stroke="#4a307f" stroke-width="3"/>
+        <path d="m15 16 18 12 19-12" fill="none" stroke="#4a307f" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(160 25)">
+        <ellipse cx="80" cy="172" rx="66" ry="10" fill="#152233" opacity=".56"/>
+        <path d="M39 150h26v19c-9 8-18 8-26 2zm57 0h26v21c-9 6-17 6-26-2z" fill="#ffb427"/>
+        <path d="M29 83Q-1 84 6 117q6 16 29 9m95-43q30 1 23 34-6 16-29 9" fill="#54b708"/>
+        <path d="M20 29Q32 31 43 40q15-8 37-8t37 8q11-9 23-11l2 76q0 60-62 60t-62-60z" fill="url(#owl-green)"/>
+        <path d="M27 71q5-21 29-21 15 0 24 12 9-12 24-12 24 0 29 21 4 28-8 42-11 11-28 8-10-2-17-10-7 8-17 10-17 3-28-8-12-14-8-42z" fill="#b8f368"/>
+        <ellipse cx="55" cy="84" rx="21" ry="25" fill="#fff"/><ellipse cx="105" cy="84" rx="21" ry="25" fill="#fff"/>
+        <ellipse cx="60" cy="85" rx="10" ry="15" fill="#253620"/><ellipse cx="100" cy="85" rx="10" ry="15" fill="#253620"/>
+        <circle cx="62" cy="79" r="4.5" fill="#fff"/><circle cx="102" cy="79" r="4.5" fill="#fff"/>
+        <path d="M66 107q14-18 28 0l-14 13z" fill="#ffbf35"/><path d="M69 110h22l-11 10z" fill="#f39815"/>
+        <path d="m64 137 7 7 7-7m6 0 7 7 7-7" fill="none" stroke="#9ceb52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(313 135) rotate(13)">
+        <path d="M12 0h56a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12H42L29 62V52H12A12 12 0 0 1 0 40V12A12 12 0 0 1 12 0Z" fill="#baf47a"/>
+        <circle cx="25" cy="26" r="3.5" fill="#385929"/><circle cx="40" cy="26" r="3.5" fill="#385929"/><circle cx="55" cy="26" r="3.5" fill="#385929"/>
+      </g>
+    </svg>
+  </template>
+</body>
+</html>
